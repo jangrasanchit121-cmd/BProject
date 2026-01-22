@@ -3,7 +3,7 @@ import { useSound } from '../context/SoundContext';
 import { useEffect, useState } from 'react';
 
 const EyesSection = ({ imageSrc, text, onNext }) => {
-    const { stopAudio } = useSound();
+    const { playAudio, stopAudio } = useSound();
     const [showButton, setShowButton] = useState(false);
 
     useEffect(() => {
@@ -27,109 +27,104 @@ const EyesSection = ({ imageSrc, text, onNext }) => {
         <section
             style={{
                 width: '100vw',
-                height: '100vh',
+                minHeight: '100vh', // 🔑 FIXED: Allows growth
+                height: 'auto',     // 🔑 FIXED: Content drives height
                 maxWidth: '100vw',
-                maxHeight: '100vh',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-start',
                 alignItems: 'center',
                 position: 'relative',
-                overflow: 'hidden',
-                overflowX: 'hidden',
-                overflowY: 'auto',
+                overflow: 'visible', // 🔑 FIXED: No internal clipping
                 paddingInline: '0',
-                paddingTop: 'clamp(24px, 4vh, 40px)',
-                paddingBottom: 'clamp(80px, 12vh, 120px)',
+                paddingTop: 'clamp(16px, 2vh, 24px)',
+                paddingBottom: 'clamp(100px, 15vh, 140px)',
                 boxSizing: 'border-box'
             }}
         >
-            {/* Spotlight Container */}
+            {/* Image Container - Framed & Anchored */}
             <motion.div
-                initial={{ opacity: 0, scale: 0.88, y: 12 }}
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 1.6, ease: [0.22, 0.61, 0.36, 1] }}
                 style={{
                     position: 'relative',
-                    width: '100%',
-                    maxWidth: '100vw',
+                    width: 'min(92vw, 1250px)', // Target ~90% width for confident weight
+                    aspectRatio: '16 / 9',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
                     zIndex: 2,
-                    paddingInline: 'clamp(16px, 4vw, 24px)',
-                    paddingTop: 'clamp(20px, 4vh, 32px)',
-                    paddingBottom: 'clamp(20px, 4vh, 32px)',
-                    boxSizing: 'border-box',
+                    borderRadius: '24px', // Smooth rounded corners
+                    overflow: 'hidden',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1)', // Lift & Framed
                     flexShrink: 0
                 }}
             >
+                <img
+                    src={imageSrc}
+                    alt="Her Eyes"
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain', // 🔑 CRITICAL: Show full image, no cropping
+                        objectPosition: 'center',
+                        transform: 'rotate(-90deg)', // Keep rotation, but remove scale to avoid clipping
+                        filter: 'contrast(1.15) brightness(1.1) saturate(1.05)',
+                        transition: 'filter 0.3s ease'
+                    }}
+                    loading="eager"
+                />
 
+                {/* Cinematic Vignette - Edge Fade */}
                 <div style={{
-                    width: '100vw',
-                    maxWidth: '100vw',
-                    aspectRatio: '16 / 9',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginLeft: 'calc(50% - 50vw)', // Ensure it breaks out of any parent padding
-                    marginRight: 'calc(50% - 50vw)',
-                }}>
-                    <img
-  src={imageSrc}
-  alt="Her Eyes"
-  style={{
-      width: '100%',
-      height: 'auto',                 // 🔑 CRITICAL FIX
-      maxHeight: '100%',
-      display: 'block',
-      objectFit: 'contain',           // 🔑 NO CROPPING
-      objectPosition: 'center',
-      transform: 'rotate(-90deg)',     // 🔑 ROTATION (adjust if needed)
-      filter: 'contrast(1.1) brightness(0.95)',
-      transition: 'filter 0.3s ease'
-  }}
-  loading="eager"
-/>
-
-                    {/* Cinematic Vignette - Subtle */}
-                    <div style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 85%, rgba(0,0,0,0.9) 100%)',
-                        pointerEvents: 'none'
-                    }} />
-                </div>
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.6) 100%)', // Subtle edge fade
+                    pointerEvents: 'none'
+                }} />
             </motion.div>
 
-            <motion.p
-                initial={{ opacity: 0, y: 18 }}
+            {/* Text Message Box - Glassmorphism */}
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.6, delay: 0.7, ease: [0.22, 0.61, 0.36, 1] }}
+                transition={{ duration: 1.6, delay: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
                 style={{
-                    fontFamily: 'var(--font-handwriting)',
-                    fontSize: 'clamp(1.3rem, 5vw, 1.9rem)',
-                    color: '#fdf7f9',
-                    textAlign: 'center',
-                    maxWidth: 'min(88vw, 92%)',
-                    marginTop: 'clamp(28px, 5vh, 44px)',
-                    marginBottom: 'clamp(20px, 3vh, 32px)',
-                    paddingInline: 'clamp(16px, 4vw, 24px)',
-                    zIndex: 2,
-                    textShadow: '0 0 20px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.8)',
-                    lineHeight: '1.5',
-                    wordWrap: 'break-word',
-                    overflowWrap: 'break-word',
-                    flexShrink: 0
+                    marginTop: 'clamp(32px, 4vh, 48px)', // Spacing from image
+                    marginBottom: 'clamp(24px, 3vh, 32px)',
+                    width: 'min(88vw, 600px)',
+                    background: 'linear-gradient(180deg, rgba(255, 236, 230, 0.12), rgba(255, 255, 255, 0.04))', // Warm semi-transparent
+                    backdropFilter: 'blur(16px) saturate(120%)',
+                    WebkitBackdropFilter: 'blur(16px) saturate(120%)',
+                    borderRadius: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.15)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
+                    padding: 'clamp(24px, 4vh, 32px)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    zIndex: 2
                 }}
             >
-                {text}
-            </motion.p>
+                <p style={{
+                    fontFamily: 'var(--font-handwriting)',
+                    fontSize: 'clamp(1.3rem, 5vw, 1.8rem)',
+                    color: '#fffafa',
+                    textAlign: 'center',
+                    margin: 0,
+                    lineHeight: '1.6', // Increased slightly for readability
+                    textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                    wordWrap: 'break-word',
+                    whiteSpace: 'pre-line' // 🔑 CRITICAL: Respects newlines from the prop
+                }}>
+                    {text}
+                </p>
+            </motion.div>
 
             <AnimatePresence>
                 {showButton && (
@@ -144,8 +139,9 @@ const EyesSection = ({ imageSrc, text, onNext }) => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: [0.22, 0.61, 0.36, 1] }}
                         style={{
-                            position: 'absolute',
-                            bottom: 'clamp(32px, 5vh, 48px)',
+                            position: 'relative', // 🔑 FIXED: No longer absolute overlap
+                            marginTop: 'clamp(32px, 4vh, 48px)', // Spacing from text
+                            marginBottom: 'clamp(40px, 5vh, 60px)', // Spacing from bottom
                             background: 'linear-gradient(135deg, rgba(232,196,107,0.12) 0%, rgba(255,179,198,0.08) 100%)',
                             border: '1px solid rgba(232,196,107,0.5)',
                             color: 'rgba(248,243,245,0.95)',

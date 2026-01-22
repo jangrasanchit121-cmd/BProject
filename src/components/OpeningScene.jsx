@@ -67,30 +67,6 @@ const OpeningScene = ({ onNext }) => {
                     The one and only, my Kirti Jii
                 </p>
 
-                {/* RAW AUDIO TEST - Remove after testing */}
-                <button
-                    onClick={() => {
-                        const audio = new Audio('/audio/main.mp3');
-                        audio.volume = 0.5;
-                        audio.play()
-                            .then(() => console.log('✅ RAW AUDIO PLAYED'))
-                            .catch(err => console.error('❌ RAW AUDIO FAILED', err));
-                    }}
-                    style={{
-                        background: '#ff0000',
-                        color: '#fff',
-                        padding: '10px 20px',
-                        marginBottom: '20px',
-                        borderRadius: '8px',
-                        border: 'none',
-                        cursor: 'pointer',
-                        fontSize: '14px',
-                        fontWeight: 'bold'
-                    }}
-                >
-                    RAW AUDIO TEST
-                </button>
-
                 <motion.button
                     onClick={handleBegin}
                     whileHover={{ 

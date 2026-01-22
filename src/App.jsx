@@ -113,9 +113,20 @@ function AppContent() {
             key="scene2"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 1 }}
-            style={{ width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', overflow: 'hidden' }}
+            style={{ width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', overflowY: 'auto', overflowX: 'hidden' }}
           >
-            <EyesSection imageSrc={EYES_IMG} text="And these eyes... when you look at me, the whole world just stops." onNext={nextScene} />
+            <EyesSection imageSrc={EYES_IMG} text={`Oh, these eyes…
+Even through a picture, I feel myself getting lost in them. There’s something about them that pulls me in so effortlessly, like they know exactly how to hold my attention without trying.
+
+But when I’m actually with you, it becomes impossible to look away. I find myself staring without realizing it, completely absorbed. And then comes my favorite part—the moment you notice me looking. The way you blush, smile shyly, and make those silly little expressions just to distract me and force me to look away. I love that about you more than I can explain.
+
+I truly, genuinely adore you for that. For the way you make even the smallest moments feel warm and alive.
+
+I feel incredibly lucky that these eyes chose me. That I get to see myself reflected in them, to feel seen and understood without a single word being spoken. Sometimes it feels unreal—like these eyes belong to another world altogether. Nothing I’ve seen compares to them, not even close.
+
+I could keep looking into them endlessly, feeling lighter with every second, as if I’m floating somewhere far away from everything else. In those moments, everything slows down, and nothing else matters.
+
+It just feels… heavenly.`} onNext={nextScene} />
           </motion.div>
         )}
 

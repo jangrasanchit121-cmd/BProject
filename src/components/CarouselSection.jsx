@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect, useMemo } from 'react';
+
 import { useSound } from '../context/SoundContext';
 
 const CarouselSection = ({ memories = [], onNext }) => {
@@ -67,13 +68,10 @@ const CarouselSection = ({ memories = [], onNext }) => {
         if (hasTriggeredNextRef.current) return;
         if (typeof onNext !== 'function') return;
         hasTriggeredNextRef.current = true;
-        
-        // Trigger eyes audio transition on button click (user gesture)
-        // Small delay for smooth crossfade from main
-        setTimeout(() => {
-            playAudio('eyes');
-        }, 900);
-        
+
+        // Navigate to Eyes section - TRIGGER AUDIO HERE (User Gesture)
+        console.log('PLAYING EYES');
+        playAudio('eyes');
         onNext();
     };
 
@@ -169,66 +167,29 @@ const CarouselSection = ({ memories = [], onNext }) => {
             overflowY: 'hidden'
         }}>
             {/* Hint - Specific Text */}
+            {/* Hint - Specific Text REMOVED to avoid duplicate. Floating hint below is the primary one. */}
+
+            {/* Top Interaction Hint - Global Nudge */}
             <AnimatePresence>
-                {hintVisible && !hasTappedOnce && (
+                {!hasTappedOnce && (
                     <motion.div
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 0.75, y: 0 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        transition={{ duration: 1.2, ease: "easeOut", delay: 0.5 }}
                         style={{
                             position: 'absolute',
-                            bottom: 'clamp(90px, 12vh, 120px)',
+                            top: 'clamp(20px, 4vh, 32px)',
                             left: 0,
                             right: 0,
                             textAlign: 'center',
-                            color: 'rgba(255, 236, 179, 0.85)', // Warmer hint
-                            fontFamily: 'var(--font-body)',
-                            fontSize: '0.85rem',
-                            letterSpacing: '1px',
-                            pointerEvents: 'none',
-                            zIndex: 20,
-                            textShadow: '0 0 16px rgba(0,0,0,0.8)'
-                        }}
-                    >
-                        Tap to see what I feel 🤍
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Tap Hint - First Image Only (Floating) */}
-            <AnimatePresence>
-                {tapHintVisible && currentIndex === 0 && !hasInteracted && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ 
-                            opacity: [0, 1, 1, 0],
-                            y: [8, 0, -4, -8]
-                        }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ 
-                            duration: 3,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
-                        style={{
-                            position: 'absolute',
-                            bottom: 'clamp(140px, 20vh, 180px)',
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            textAlign: 'center',
-                            color: 'rgba(255, 255, 255, 0.75)',
+                            color: 'rgba(255, 250, 240, 0.9)', // Soft warm white
                             fontFamily: 'var(--font-handwriting)',
-                            fontSize: 'clamp(0.95rem, 3vw, 1.1rem)',
-                            letterSpacing: '0.5px',
+                            fontSize: 'clamp(0.9rem, 3vw, 1.05rem)',
+                            letterSpacing: '0.8px',
                             pointerEvents: 'none',
                             zIndex: 25,
-                            textShadow: '0 2px 12px rgba(0,0,0,0.8), 0 0 20px rgba(255,255,255,0.2)',
-                            padding: '8px 16px',
-                            borderRadius: '20px',
-                            background: 'rgba(255, 255, 255, 0.08)',
-                            backdropFilter: 'blur(8px)',
-                            WebkitBackdropFilter: 'blur(8px)'
+                            textShadow: '0 2px 8px rgba(0,0,0,0.3)'
                         }}
                     >
                         Tap to see what I feel 🤍

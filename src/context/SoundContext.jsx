@@ -17,49 +17,60 @@ export const SoundProvider = ({ children }) => {
                 main: new Howl({
                     src: ['/audio/main.mp3'],
                     loop: true,
-                    volume: 0.3,
-                    html5: true,      // REQUIRED for mobile
+                    volume: 0.3, // Baseline volume
+                    html5: true, // REQUIRED for mobile
                     preload: true
                 }),
                 eyes: new Howl({
                     src: ['/audio/eyes.mp3'],
                     loop: false,
                     volume: 0.3,
-                    html5: true,      // REQUIRED for mobile
-                    preload: true
+                    html5: false, // Use Web Audio API to avoid mobile HTML5 concurrency limits
+                    preload: true,
+                    onloaderror: (id, err) => console.error('Eyes Load Error:', err),
+                    onplayerror: (id, err) => {
+                        console.error('Eyes Play Error:', err);
+                        soundsRef.current.eyes.once('unlock', () => {
+                            soundsRef.current.eyes.play();
+                        });
+                    }
                 }),
             };
         }
 
+        const sound = soundsRef.current[key];
+        const fadeDuration = 2000; // 2 seconds for cinematic fade
+
         // Fade out current track if different
-        if (currentRef.current && currentRef.current !== soundsRef.current[key]) {
-            currentRef.current.fade(
-                currentRef.current.volume(),
-                0,
-                800
-            );
-            setTimeout(() => currentRef.current.stop(), 800);
+        if (currentRef.current && currentRef.current !== sound) {
+            const current = currentRef.current;
+            current.fade(current.volume(), 0, fadeDuration);
+            setTimeout(() => current.stop(), fadeDuration); // Stop after fade complete
         }
 
-        const sound = soundsRef.current[key];
-        if (!sound.playing()) {
-            sound.volume(0);
-            sound.play();
-            sound.fade(0, sound._volume || (key === 'main' ? 0.3 : 0.3), 800);
-        }
+        // Always reset seek to 0 for a fresh start on button tap
+        sound.stop();
+        sound.seek(0);
+
+        sound.volume(0);
+        sound.play();
+        sound.fade(0, sound._volume || 0.3, fadeDuration);
 
         currentRef.current = sound;
     };
 
     const stopAudio = () => {
+        const fadeDuration = 2000;
         if (currentRef.current) {
             currentRef.current.fade(
                 currentRef.current.volume(),
                 0,
-                600
+                fadeDuration
             );
-            setTimeout(() => currentRef.current.stop(), 600);
-            currentRef.current = null;
+            setTimeout(() => {
+                if (currentRef.current) currentRef.current.stop();
+            }, fadeDuration);
+            currentRef.current = null; // Clear current ref immediately so we know it's "stopping"
         }
     };
 
